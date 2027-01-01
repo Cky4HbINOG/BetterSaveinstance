@@ -1911,7 +1911,7 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 		Object = false,
 		IsModel = false,
 
-		IgnoreDefaultProperties = true,
+		IgnoreDefaultProperties = false,
 		IgnoreNotArchivable = true,
 		IgnorePropertiesOfNotScriptsOnScriptsMode = false,
 		IgnoreSpecialProperties = ArrayToDict({ "Fluxus", "Solara", "WRD", "JJSploit x Xeno"})[EXECUTOR_NAME] or false, -- ! Please submit more Executors that crash on gethiddenproperty (with this disabled basically). Visual is becaues binarystring gets cut off, JJSploit is because gethiddenproperty returns 0 when it can't read a property instead of failing.
@@ -1945,9 +1945,9 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 		SavePropsAsAttributesForNotCreatableFixes = false,
 		-- ! Risky
 
-		IgnoreSharedStrings = not ArrayToDict({ "Wave", "Zenith", "Swift", "Potassium", "Volcano", "Velocity"})[EXECUTOR_NAME],
+		IgnoreSharedStrings = false,
 		SharedStringOverwrite = false,
-		TreatUnionsAsParts = ArrayToDict({ "Solara", "Xeno", "WRD", "Zorara", "JJSploit x Xeno" })[EXECUTOR_NAME] or false,
+		TreatUnionsAsParts = false,
 		AlternativeWritefile = not ArrayToDict({ "WRD", "Xeno", "Zorara", "JJSploit x Xeno" })[EXECUTOR_NAME],
 
 		OptionsAliases = { -- You can't really modify these as a user
@@ -2136,6 +2136,9 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 		IsModel = true
 	end
 
+	OPTIONS.TreatUnionsAsParts = false
+	OPTIONS.IgnoreSharedStrings = false
+	OPTIONS.IgnoreDefaultProperties = false
 	local IgnoreDefaultProperties = OPTIONS.IgnoreDefaultProperties
 	local IgnoreNotArchivable = not OPTIONS.IgnoreNotArchivable
 	local IgnorePropertiesOfNotScriptsOnScriptsMode = OPTIONS.IgnorePropertiesOfNotScriptsOnScriptsMode
