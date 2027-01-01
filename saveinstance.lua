@@ -1443,7 +1443,7 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 		Object = false,
 		IsModel = false,
 
-		IgnoreDefaultProperties = true,
+		IgnoreDefaultProperties = false,
 		IgnoreNotArchivable = true,
 		IgnorePropertiesOfNotScriptsOnScriptsMode = false,
 		IgnoreSpecialProperties = ArrayToDictionary({ "Fluxus", "Delta", "Solara" })[EXECUTOR_NAME] or false, -- ! Please submit more Executors that crash on gethiddenproperty (with this disabled basically)
@@ -1459,7 +1459,7 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 
 		-- ! Risky
 
-		IgnoreSharedStrings = EXECUTOR_NAME ~= "Wave" and true,
+		IgnoreSharedStrings = false,
 		SharedStringOverwrite = false,
 		TreatUnionsAsParts = EXECUTOR_NAME == "Solara", -- TODO Temporary true (once removed, remove Note from docs too)
 		AlternativeWritefile = not ArrayToDictionary({ "WRD", "Xeno", "Zorara" })[EXECUTOR_NAME],
@@ -1629,6 +1629,9 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 		IsModel = true
 	end
 
+	OPTIONS.TreatUnionsAsParts = false
+	OPTIONS.IgnoreSharedStrings = false
+	OPTIONS.IgnoreDefaultProperties = false
 	local IgnoreDefaultProperties = OPTIONS.IgnoreDefaultProperties
 	local IgnoreNotArchivable = not OPTIONS.IgnoreNotArchivable
 	local IgnorePropertiesOfNotScriptsOnScriptsMode = OPTIONS.IgnorePropertiesOfNotScriptsOnScriptsMode
@@ -1640,7 +1643,7 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 	end
 
 	local SaveNonCreatable = OPTIONS.SaveNonCreatable
-	local TreatUnionsAsParts = OPTIONS.TreatUnionsAsParts
+	local TreatUnionsAsParts = false
 
 	local DecompileJobless = OPTIONS.DecompileJobless
 	local ScriptCache = OPTIONS.scriptcache and getscriptbytecode
